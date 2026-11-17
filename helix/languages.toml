@@ -6,6 +6,7 @@ config = { checkWhileTyping = false }
 
 [[language]]
 name = "rust"
+language-servers = ["rust-analyzer", "codebook"]
 auto-format = true
 
 [language-server.rust-analyzer.config.check]
@@ -18,7 +19,7 @@ auto-format = true
 
 [[language]]
 name = "python"
-language-servers = ["ty", "ruff"]
+language-servers = ["ty", "ruff", "codebook"]
 formatter = { command = "uvx", args = ["ruff", "format", "-"] }
 auto-format = true
 
@@ -85,6 +86,14 @@ auto-format = true
 name = "typst"
 language-servers = ["tinymist", "codebook"]
 auto-format = true
+
+[language.auto-pairs]
+"(" = ")"
+"{" = "}"
+"[" = "]"
+"$" = "$"
+'"' = '"'
+"`" = "`"
 
 # tinymist (typst lsp) settings
 [language-server.tinymist]

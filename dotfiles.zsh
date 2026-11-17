@@ -130,6 +130,11 @@ setup_extra_completions() {
   if [[ -n $(command -v sttr) ]]; then
     sttr completion zsh >"${COMPL_DIR}/_sttr" || print -u2 "warn: Failed to setup completions for sttr"
   fi
+
+  if [[ -n $(command -v rustup) ]]; then
+    rustup completions zsh rustup >"${COMPL_DIR}/_rustup" || print -u2 "warn: Failed to setup completions for rustup"
+    rustup completions zsh cargo >"${COMPL_DIR}/_cargo" || print -u2 "warn: Failed to setup completions for cargo"
+  fi
 }
 
 apply() {

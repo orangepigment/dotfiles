@@ -1,7 +1,4 @@
-# theme = "varua"
-# theme = "github_dark_dimmed"
-# theme = "ayu_dark"
-theme = "gruvbox"
+theme = "gruvbox-material"
 
 [editor]
 mouse = false

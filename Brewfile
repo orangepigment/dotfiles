@@ -113,9 +113,10 @@ brew "dart-lang/dart/dart@2.19", link: true, trusted: true
 brew "ewhauser/tap/shuck-cli", trusted: true
 # Framework used in the development of applications and games
 cask "adobe-air", pin: true
+cask "font-balsamiq-sans"
 cask "font-golos-text"
-cask "font-huninn"
 cask "font-jetbrains-mono-nerd-font"
+cask "font-maple-mono"
 cask "font-maple-mono-nf"
 cask "font-monaspace"
 cask "font-monaspace-nf"

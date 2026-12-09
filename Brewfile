@@ -1,7 +1,6 @@
 tap "abhimanyu003/sttr"
 tap "cablehead/tap"
 tap "dart-lang/dart", trusted: true
-tap "ewhauser/tap"
 tap "sstadick/hck", trusted: { formulae: ["hck"] }
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
@@ -9,6 +8,8 @@ brew "bat"
 brew "bottom"
 # Code-aware spell checker language server
 brew "codebook-lsp"
+# Diff that understands syntax
+brew "difftastic"
 # Tool for exploring each layer in a docker image
 brew "dive"
 # Pluggable and configurable code formatting platform written in Rust
@@ -31,6 +32,8 @@ brew "fzf"
 brew "git"
 # Syntax-highlighting pager for git and diff output
 brew "git-delta"
+# Statically typed language for the Erlang VM
+brew "gleam"
 # Ping, but with a graph
 brew "gping"
 # Sharp cut(1) clone
@@ -93,6 +96,8 @@ brew "treemd"
 brew "typst"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
+# Your CLI home video recorder
+brew "vhs"
 # Simple terminal image viewer written in Rust
 brew "viu"
 # Friendly and fast tool for sending HTTP requests
@@ -109,21 +114,31 @@ brew "abhimanyu003/sttr/sttr", trusted: true
 brew "cablehead/tap/http-nu", trusted: true
 # Dart SDK
 brew "dart-lang/dart/dart@2.19", link: true, trusted: true
-# A fast shell script linter
-brew "ewhauser/tap/shuck-cli", trusted: true
-# Framework used in the development of applications and games
-cask "adobe-air", pin: true
+# Rounded sans serif display typeface for Latin and Cyrillic
 cask "font-balsamiq-sans"
+# Neo-grotesque sans serif typeface for Latin and Cyrillic
 cask "font-golos-text"
+# Sans serif designed for interface text on screens
+cask "font-inter"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
+# Monospaced coding font with programming ligatures
 cask "font-maple-mono"
+# Monospaced coding font with Nerd Fonts icons
 cask "font-maple-mono-nf"
+# Five monospaced coding families with matching character widths
 cask "font-monaspace"
+# Monaspace coding typefaces patched with Nerd Fonts icons
 cask "font-monaspace-nf"
+# Monospaced typeface for programming and terminals
 cask "font-mononoki"
+# Mononoki patched with Nerd Fonts developer icons
 cask "font-mononoki-nerd-font"
+# Neo-grotesque sans serif typeface for Latin, Greek and Cyrillic
 cask "font-roboto"
+# Neo-grotesque sans serif typeface for Latin and Cyrillic
 cask "font-rubik"
+# Icon-only font providing Nerd Fonts symbols for terminal fallback
 cask "font-symbols-only-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
@@ -131,5 +146,6 @@ cask "ghostty"
 cask "numi"
 # Toolbox companion for QMK Firmware
 cask "qmk-toolbox"
+cargo "cargo-insta"
 cargo "nufmt", source: "https://github.com/nushell/nufmt"
 cargo "simple-completion-language-server", source: "https://github.com/estin/simple-completion-language-server.git"

@@ -54,7 +54,7 @@ args = ["--stdio"]
 
 [[language]]
 name = "elixir"
-language-servers = ["expert"]
+language-servers = ["expert", "codebook"]
 formatter = { command = "mix", args = ["format", "--no-compile", "-"] }
 auto-format = true
 

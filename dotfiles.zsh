@@ -115,16 +115,8 @@ setup_extra_completions() {
   done
 
   # Generate completions
-  if [[ -n $(command -v leaf) ]]; then
-    leaf --auto-complete zsh:dump >"${COMPL_DIR}/_leaf" || print -u2 "warn: Failed to setup completions for leaf"
-  fi
-
   if [[ -n $(command -v delta) ]]; then
     delta --generate-completion zsh >"${COMPL_DIR}/_delta" || print -u2 "warn: Failed to setup completions for delta"
-  fi
-
-  if [[ -n $(command -v mdcat) ]]; then
-    mdcat --completions zsh >"${COMPL_DIR}/_mdcat" || print -u2 "warn: Failed to setup completions for mdcat"
   fi
 
   if [[ -n $(command -v sttr) ]]; then

@@ -7,6 +7,7 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+    "helix_mode": true,
     // AI and telemetry
     "outline_panel": {
         "dock": "left",
@@ -48,8 +49,8 @@
     },
     "theme": {
         "mode": "system",
-        "light": "Darcula Dark - Okkano Version",
-        "dark": "GitHub Dark Dimmed",
+        "light": "Gruvbox Dark",
+        "dark": "Gruvbox Dark Soft",
     },
     "git_panel": {
         "dock": "left",
@@ -70,35 +71,6 @@
     },
     "tabs": {
         "file_icons": true,
-    },
-    "theme_overrides": {
-        "Darcula Dark - Okkano Version": {
-            "syntax": {
-                // For TODO  higlights
-                "constant.comment.todo": { "color": "#FFD230" },
-                "string.comment.info": { "color": "#FFD230" },
-                "keyword.comment.warn": { "color": "#FFD230" },
-                "property.comment.error": { "color": "#FFD230" },
-            },
-        },
-        "GitHub Dark Dimmed": {
-            "syntax": {
-                // For TODO  higlights
-                "constant.comment.todo": { "color": "#DAA520" },
-                "string.comment.info": { "color": "#DAA520" },
-                "keyword.comment.warn": { "color": "#DAA520" },
-                "property.comment.error": { "color": "#DAA520" },
-            },
-        },
-        "Tiniri Dark": {
-            "syntax": {
-                // For TODO  higlights
-                "constant.comment.todo": { "color": "#D2C232" },
-                "string.comment.info": { "color": "#D2C232" },
-                "keyword.comment.warn": { "color": "#D2C232" },
-                "property.comment.error": { "color": "#D2C232" },
-            },
-        },
     },
     // Behaviour
     "autosave": { "after_delay": { "milliseconds": 500 } },

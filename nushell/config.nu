@@ -17,7 +17,8 @@
 # options using:
 #     config nu --doc | nu-highlight | less -R
 $env.config.buffer_editor = "hx"
-$env.config.edit_mode = 'helix' # helix mode for shell Reedline editor
+
+# $env.config.edit_mode = 'helix' # helix mode for shell Reedline editor
 
 $env.config.history.file_format = "sqlite"
 $env.config.history.isolation = true
@@ -31,8 +32,6 @@ zoxide init nushell | save -f ($nu.data-dir | path join "vendor/autoload/zoxide.
 starship init nu | save -f ($nu.data-dir | path join "vendor/autoload/starship.nu")
 
 const NU_PLUGIN_DIRS = [
-  ($nu.current-exe | path dirname)
-  ...$NU_PLUGIN_DIRS
+    ($nu.current-exe | path expand | path dirname)
+    ...$NU_PLUGIN_DIRS
 ]
-
-

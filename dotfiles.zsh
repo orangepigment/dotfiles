@@ -110,9 +110,10 @@ install() {
   git config --global --type=bool delta.side-by-side true
 
   git config --global alias.st status
-  git config --global alias.unstage 'restore --staged'
   git config --global alias.graph 'log --graph --abbrev-commit'
+  git config --global alias.unstage 'restore --staged'
   git config --global alias.amend 'commit --amend'
+  git config --global alias.uncommit 'reset --mixed HEAD~1'
   git config --global alias.showt '-c diff.external=difft show --ext-diff'
   git config --global alias.difft '-c diff.external=difft diff'
 

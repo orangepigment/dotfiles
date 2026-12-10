@@ -38,6 +38,7 @@ args = ["ruff", "server"]
 
 [[language]]
 name = "bash"
+language-servers = ["codebook"]
 indent = { tab-width = 2, unit = "  " }
 formatter = { command = "shfmt", args = ["-i", "2"] }
 auto-format = true

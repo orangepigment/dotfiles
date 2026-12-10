@@ -84,19 +84,37 @@ install() {
   echo "Updating git config"
   git config --global include.path '~/.config/delta/themes.gitconfig'
 
+  read "git_username?Input your git username: "
+  git config --global user.name "${git_username}"
+
+  read "git_email?Input your git email: "
+  git config --global user.email "${git_email}"
+
   git config --global core.autocrlf input
   git config --global core.editor hx
   git config --global core.pager delta
+
   git config --global init.defaultBranch main
+  git config --global branch.sort -committerdate
+
+  git config --global --type=bool push.autoSetupRemote true
   git config --global merge.conflictStyle zdiff3
+  git config --global --type=bool rebase.updateRefs true
+
+  git config --global diff.algorithm histogram
 
   git config --global interactive.diffFilter 'delta --color-only'
   git config --global delta.features 'gruvmax-fang'
-  git config --global --comment 'use n and N to move between diff sections' delta.navigate 'true'
-  git config --global delta.line-numbers 'true'
-  git config --global delta.side-by-side 'true'
+  git config --global --type=bool --comment 'use n and N to move between diff sections' delta.navigate 'true'
+  git config --global --type=bool delta.line-numbers true
+  git config --global --type=bool delta.side-by-side true
 
   git config --global alias.st status
+  git config --global alias.unstage 'restore --staged'
+  git config --global alias.graph 'log --graph --abbrev-commit'
+  git config --global alias.amend 'commit --amend'
+  git config --global alias.showt '-c diff.external=difft show --ext-diff'
+  git config --global alias.difft '-c diff.external=difft diff'
 
   echo "Extra completions setup"
   setup_extra_completions
@@ -107,7 +125,7 @@ install() {
 setup_extra_completions() {
   mkdir -p ${COMPL_DIR}
 
-  # Download comletions
+  # Download completions
   for url in ${completion_urls}; do
     # :t keeps only the trailing path part
     # print -u2 prints to stderr

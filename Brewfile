@@ -112,8 +112,6 @@ brew "zsh-patina"
 brew "abhimanyu003/sttr/sttr", trusted: true
 # The surprisingly performant, Datastar-ready, Nushell-scriptable HTTP server that fits in your back pocket
 brew "cablehead/tap/http-nu", trusted: true
-# Dart SDK
-brew "dart-lang/dart/dart@2.19", link: true, trusted: true
 # Rounded sans serif display typeface for Latin and Cyrillic
 cask "font-balsamiq-sans"
 # Neo-grotesque sans serif typeface for Latin and Cyrillic

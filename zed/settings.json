@@ -30,7 +30,7 @@
     "ui_font_family": "Inter",
     "ui_font_size": 15.0,
     "buffer_font_family": "Maple Mono NF",
-    "buffer_font_size": 13.0,
+    "buffer_font_size": 14.0,
     "buffer_font_features": {
         "calt": true, // Ligatures
         "cv01": true, // Remove gaps
@@ -49,8 +49,8 @@
     },
     "theme": {
         "mode": "system",
-        "light": "Gruvbox Dark",
-        "dark": "Gruvbox Dark Soft",
+        "light": "JetBrains Isalnds Light",
+        "dark": "JetBrains Islands Dark",
     },
     "git_panel": {
         "dock": "left",

@@ -48,14 +48,17 @@ disabled = true
 format = "[JVM]($style)"
 
 [lua]
-format = "via [$symbol]($style)"
+format = "[$symbol]($style)"
 
 [haskell]
-format = "via [$symbol]($style)"
+format = "[$symbol]($style)"
 
 [elixir]
 symbol = "🧪 "
 format = '[$symbol($version \(OTP $otp_version\) )]($style)'
+
+[gleam]
+format = '[$symbol($version )]($style)'
 
 [typst]
 symbol = ""

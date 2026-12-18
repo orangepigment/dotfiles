@@ -49,7 +49,7 @@
     },
     "theme": {
         "mode": "system",
-        "light": "JetBrains Isalnds Light",
+        "light": "JetBrains Islands Light",
         "dark": "JetBrains Islands Dark",
     },
     "git_panel": {

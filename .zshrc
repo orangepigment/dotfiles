@@ -11,7 +11,7 @@ setopt GLOB_DOTS
 
 setopt NO_BEEP
 
-# Set uniquniess for PATH and fpath
+# Set uniqueness for PATH and fpath
 typeset -U PATH
 typeset -U fpath
 
@@ -35,6 +35,9 @@ compinit
 compdef -d java
 
 # zstyle for completions
+# _complete   - the main completer
+# _extensions - extensions completer for *. globs
+zstyle ':completion:*' completer _extensions _complete
 zstyle ':completion:*' menu select # interactive #search
 zstyle ':completion:*:*:*:*:descriptions' format '%F{green}%B-- %d --%b%f'
 zstyle ':completion:*' group-name ''
@@ -42,7 +45,7 @@ zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
 zstyle ':completion:*:ssh:*:users' ignored-patterns '_*' # Ignore system users starting with _
 ###
 
-# run-help override, unalias will print error on sourcig zshrc when alias is already removed, so dev-null stderr
+# run-help override, unalias will print error on sourcing zshrc when alias is already removed, so dev-null stderr
 unalias run-help 2>/dev/null
 autoload -U run-help
 

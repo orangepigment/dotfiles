@@ -30,17 +30,6 @@ readonly DOTFILES=(
   "$HOME/Code/scripts/dump-zsh-keybindings.nu:scripts/dump-zsh-keybindings.nu"
 )
 
-readonly COMPL_DIR="${HOME}/.completions/"
-
-readonly zsh_completions_base_url="https://raw.githubusercontent.com/zsh-users/zsh-completions/refs/heads/master/src/"
-
-readonly completion_urls=(
-  "${zsh_completions_base_url}_nu"
-  "${zsh_completions_base_url}_sbt"
-  "${zsh_completions_base_url}_shellcheck"
-  "https://raw.githubusercontent.com/mosquito/docker-compose/refs/heads/master/contrib/completion/zsh/_docker-compose"
-)
-
 copy_with_mkdir() {
   source="$1"
   destination="$2"
@@ -110,8 +99,8 @@ install() {
   git config --global --type=bool delta.side-by-side true
 
   git config --global alias.st status
-  git config --global alias.summary '--summary --oneline'
-  git config --global alias.diffstat 'diff --shortstat'
+  git config --global alias.summary '--compact-summary --oneline'
+  git config --global alias.diffstat 'diff --stat'
   git config --global alias.graph 'log --graph --abbrev-commit'
   git config --global alias.unstage 'restore --staged'
   git config --global alias.amend 'commit --amend'
@@ -119,27 +108,43 @@ install() {
   git config --global alias.showt '-c diff.external=difft show --ext-diff'
   git config --global alias.difft '-c diff.external=difft diff'
 
+  echo "Downloading resources from github"
+  get_resources
+
   echo "Extra completions setup"
   setup_extra_completions
 
   echo "Tools installed"
 }
 
+get_resources() {
+  mkdir -p "$HOME/Code"
+
+  git clone https://github.com/chtenb/helix.vim "$HOME/Code/helix.vim/"
+  ln -s "$HOME/Code/helix.vim/helix.idea.vim" "$HOME/.ideavimrc"
+
+  git clone https://github.com/zsh-users/zsh-completions.git "$HOME/Code/zsh-completions/"
+}
+
 setup_extra_completions() {
+  readonly COMPL_DIR="${HOME}/.completions/"
   mkdir -p ${COMPL_DIR}
 
-  # Download completions
-  for url in ${completion_urls}; do
-    # :t keeps only the trailing path part
-    # print -u2 prints to stderr
-    curl --fail -o "${COMPL_DIR}${url:t}" ${url} || print -u2 "warn: Failed to download completions from ${url}"
+  # Link completions
+  readonly completion_scripts=(
+    "_elixir"
+    "_mix"
+    "_nu"
+    "_openssl"
+    "_sbt"
+    "_shellcheck"
+  )
+
+  for script in ${completion_scripts}; do
+    ln -s "$HOME/Code/zsh-completions" "${COMPL_DIR}/src/${script}"
   done
 
   # Generate completions
-  if [[ -n $(command -v delta) ]]; then
-    delta --generate-completion zsh >"${COMPL_DIR}/_delta" || print -u2 "warn: Failed to setup completions for delta"
-  fi
-
   if [[ -n $(command -v sttr) ]]; then
     sttr completion zsh >"${COMPL_DIR}/_sttr" || print -u2 "warn: Failed to setup completions for sttr"
   fi
@@ -148,6 +153,9 @@ setup_extra_completions() {
     rustup completions zsh rustup >"${COMPL_DIR}/_rustup" || print -u2 "warn: Failed to setup completions for rustup"
     rustup completions zsh cargo >"${COMPL_DIR}/_cargo" || print -u2 "warn: Failed to setup completions for cargo"
   fi
+
+  # Link completions conflicting with zsh distribution to change loading priority
+  ln -s /opt/homebrew/share/zsh/site-functions/_delta ~/.completions/_delta
 }
 
 apply() {

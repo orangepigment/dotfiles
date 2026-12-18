@@ -41,13 +41,10 @@ zstyle ':completion:*' completer _extensions _complete
 zstyle ':completion:*' menu select # interactive #search
 zstyle ':completion:*:*:*:*:descriptions' format '%F{green}%B-- %d --%b%f'
 zstyle ':completion:*' group-name ''
+zstyle ':completion:*:*:-command-:*:*' group-order aliases builtins functions commands
 zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
 zstyle ':completion:*:ssh:*:users' ignored-patterns '_*' # Ignore system users starting with _
 ###
-
-# run-help override, unalias will print error on sourcing zshrc when alias is already removed, so dev-null stderr
-unalias run-help 2>/dev/null
-autoload -U run-help
 
 # Keybindings section
 # ZLE custom keybindings
@@ -99,6 +96,15 @@ alias bathelp='bat --plain --language=help'
 function help() {
   "$@" --help 2>&1 | bathelp
 }
+###
+
+# run-help override
+# remove alias if it is defined
+((${+aliases[run-help]})) && unalias run-help
+autoload -U run-help
+# Extracted help directory
+export HELPDIR=/usr/share/zsh/5.9/help
+alias run-help='PAGER="bat -p -l man" run-help'
 ###
 
 # eza section

@@ -126,33 +126,36 @@ function nucolored() {
 }
 
 # === FZF SECTION ==
-# morhetz/gruvbox
-local FZF_GRUVBOX="--color=bg+:#3c3836,bg:#32302f,spinner:#fb4934,hl:#928374,fg:#ebdbb2,header:#928374,info:#8ec07c,pointer:#fb4934,marker:#fb4934,fg+:#ebdbb2,prompt:#fb4934,hl+:#fb4934"
-# --ansi is not recommended as default because of performance. Can be extracted to per command opt
-export FZF_DEFAULT_OPTS="--no-height --no-reverse --highlight-line --ansi ${FZF_GRUVBOX}"
+# Anonymous function to avoid polluting environment with local vars
+function() {
+  # morhetz/gruvbox
+  local FZF_GRUVBOX="--color=bg+:#3c3836,bg:#32302f,spinner:#fb4934,hl:#928374,fg:#ebdbb2,header:#928374,info:#8ec07c,pointer:#fb4934,marker:#fb4934,fg+:#ebdbb2,prompt:#fb4934,hl+:#fb4934"
+  # --ansi is not recommended as default because of performance. Can be extracted to per command opt
+  export FZF_DEFAULT_OPTS="--no-height --no-reverse --highlight-line --ansi ${FZF_GRUVBOX}"
 
-local EZA_IGNORE='--ignore-glob "Applications|Library|.git|.aspnet|.cabal|.cache|.cargo|.cups|.dart|.dart-tool|.dartServer|.docker|.dotnet|.ghcup|.gradle|.homebrew|.ipython|.ivy2|.local|.metals|.mill|.npm|.pub-cache|.rustup|.sbt|.stack|.terminfo|.thumbnails|.Trash|.venv|.wine|.yandex|.DS_Store"'
+  local EZA_IGNORE='--ignore-glob "Applications|Library|.git|.aspnet|.cabal|.cache|.cargo|.cups|.dart|.dart-tool|.dartServer|.docker|.dotnet|.ghcup|.gradle|.homebrew|.ipython|.ivy2|.local|.metals|.mill|.npm|.pub-cache|.rustup|.sbt|.stack|.terminfo|.thumbnails|.Trash|.venv|.wine|.yandex|.DS_Store"'
 
-local FZF_EZA_PREVIEW_COMMAND="eza -Ta ${EZA_IGNORE} --color=always {}"
-local FZF_DIR_PREVIEW_OPTS="--preview '${FZF_EZA_PREVIEW_COMMAND}'"
-local FZF_PATH_PREVIEW_OPTS="--preview 'if [ -d {} ]; then ${FZF_EZA_PREVIEW_COMMAND}; else bat -n --color=always --line-range=:200 {}; fi'"
+  local FZF_EZA_PREVIEW_COMMAND="eza -Ta ${EZA_IGNORE} --color=always {}"
+  local FZF_DIR_PREVIEW_OPTS="--preview '${FZF_EZA_PREVIEW_COMMAND}'"
+  local FZF_PATH_PREVIEW_OPTS="--preview 'if [ -d {} ]; then ${FZF_EZA_PREVIEW_COMMAND}; else bat -n --color=always --line-range=:200 {}; fi'"
 
-# Default command to use when input is tty
-export FZF_DEFAULT_COMMAND="fd -I --hidden --follow --exclude ".git" --color=always"
+  # Default command to use when input is tty
+  export FZF_DEFAULT_COMMAND="fd -I --hidden --follow --exclude ".git" --color=always"
 
-# Ctrl-T Paste the selected files and directories onto the command-line
-export FZF_CTRL_T_COMMAND=${FZF_DEFAULT_COMMAND}
-export FZF_CTRL_T_OPTS=${FZF_PATH_PREVIEW_OPTS}
+  # Ctrl-T Paste the selected files and directories onto the command-line
+  export FZF_CTRL_T_COMMAND=${FZF_DEFAULT_COMMAND}
+  export FZF_CTRL_T_OPTS=${FZF_PATH_PREVIEW_OPTS}
 
-# Alt-C cd into the selected directory
-export FZF_ALT_C_COMMAND="fd -I --type dir --hidden --follow --exclude '.git'"
-export FZF_ALT_C_OPTS="--preview '${FZF_EZA_PREVIEW_COMMAND}'"
+  # Alt-C cd into the selected directory
+  export FZF_ALT_C_COMMAND="fd -I --type dir --hidden --follow --exclude '.git'"
+  export FZF_ALT_C_OPTS="--preview '${FZF_EZA_PREVIEW_COMMAND}'"
 
-# Ctrl-R Paste the selected command from history onto the command-line
-export FZF_CTRL_R_OPTS='--style=full'
+  # Ctrl-R Paste the selected command from history onto the command-line
+  export FZF_CTRL_R_OPTS='--style=full'
 
-export FZF_COMPLETION_PATH_OPTS=${FZF_PATH_PREVIEW_OPTS}
-export FZF_COMPLETION_DIR_OPTS=${FZF_PATH_PREVIEW_OPTS}
+  export FZF_COMPLETION_PATH_OPTS=${FZF_PATH_PREVIEW_OPTS}
+  export FZF_COMPLETION_DIR_OPTS=${FZF_PATH_PREVIEW_OPTS}
+}
 
 # Use fd for listing path candidates
 _fzf_compgen_path() {

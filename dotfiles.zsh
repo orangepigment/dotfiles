@@ -6,6 +6,7 @@ readonly script_name=$0
 
 readonly DOTFILES=(
   "$HOME/.zshrc:.zshrc"
+  "$HOME/.ideavimrc:.ideavimrc"
   "$HOME/.local/bin/zshfmt:bin/zshfmt"
   "$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty:ghostty.config"
   "$HOME/Library/Application Support/nushell/config.nu:nushell/config.nu"
@@ -121,8 +122,6 @@ get_resources() {
   mkdir -p "$HOME/Code"
 
   git clone https://github.com/chtenb/helix.vim "$HOME/Code/helix.vim/"
-  ln -s "$HOME/Code/helix.vim/helix.idea.vim" "$HOME/.ideavimrc"
-
   git clone https://github.com/zsh-users/zsh-completions.git "$HOME/Code/zsh-completions/"
 }
 

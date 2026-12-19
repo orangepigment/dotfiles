@@ -1,0 +1,7 @@
+source ~/Code/helix.vim/helix.idea.vim
+
+" Switch d and Alt-d bindings
+xnoremap d "_dv
+nnoremap d v"_d
+xnoremap <A-d> dv
+nnoremap <A-d> vd

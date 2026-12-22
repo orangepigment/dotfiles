@@ -69,7 +69,6 @@ auto-format = true
 
 [[language]]
 name = "toml"
-file-types = ["toml", { glob = "config.ghostty" }]
 auto-format = true
 
 [[language]]

@@ -1,7 +1,4 @@
-tap "abhimanyu003/sttr"
 tap "cablehead/tap"
-tap "dart-lang/dart", trusted: true
-tap "sstadick/hck", trusted: { formulae: ["hck"] }
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Yet another cross-platform graphical process/system monitor
@@ -20,6 +17,8 @@ brew "dust"
 brew "dysk"
 # Functional metaprogramming aware language built on Erlang VM
 brew "elixir"
+# Official Elixir Language Server Protocol implementation
+brew "expert"
 # Modern, maintained replacement for ls
 brew "eza"
 # Simple, fast and user-friendly alternative to find
@@ -82,6 +81,8 @@ brew "shellcheck"
 brew "shfmt"
 # Cross-shell prompt for astronauts
 brew "starship"
+# CLI to perform various operations on string
+brew "sttr"
 # Log file highlighter
 brew "tailspin"
 # Services for Typst
@@ -108,8 +109,6 @@ brew "yazi"
 brew "zoxide"
 # Blazingly fast Zsh syntax highlighter
 brew "zsh-patina"
-# A cross-platform, cli app to perform various string operations.
-brew "abhimanyu003/sttr/sttr", trusted: true
 # The surprisingly performant, Datastar-ready, Nushell-scriptable HTTP server that fits in your back pocket
 brew "cablehead/tap/http-nu", trusted: true
 # Rounded sans serif display typeface for Latin and Cyrillic

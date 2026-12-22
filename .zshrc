@@ -154,7 +154,7 @@ function() {
   export FZF_CTRL_R_OPTS='--style=full'
 
   export FZF_COMPLETION_PATH_OPTS=${FZF_PATH_PREVIEW_OPTS}
-  export FZF_COMPLETION_DIR_OPTS=${FZF_PATH_PREVIEW_OPTS}
+  export FZF_COMPLETION_DIR_OPTS=${FZF_DIR_PREVIEW_OPTS}
 }
 
 # Use fd for listing path candidates

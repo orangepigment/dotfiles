@@ -103,6 +103,7 @@ install() {
   git config --global alias.summary '--compact-summary --oneline'
   git config --global alias.diffstat 'diff --stat'
   git config --global alias.graph 'log --graph --abbrev-commit'
+  git config --global alias.file-history 'log --oneline -p --'
   git config --global alias.unstage 'restore --staged'
   git config --global alias.amend 'commit --amend'
   git config --global alias.uncommit 'reset --mixed HEAD~1'

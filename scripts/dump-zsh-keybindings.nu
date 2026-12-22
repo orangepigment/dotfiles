@@ -25,6 +25,7 @@ let keys = {
   Left: '^[[D'
   Down: '^[[B'
   Right: '^[[C'
+  Cmd-V: '^[[200~'
 } | transpose key raw_key
 
 def replace_keys [binding: string] {

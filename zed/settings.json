@@ -50,7 +50,7 @@
     "theme": {
         "mode": "system",
         "light": "JetBrains Islands Light",
-        "dark": "JetBrains Islands Dark",
+        "dark": "Gruvbox Material Dark Hard",
     },
     "git_panel": {
         "dock": "left",

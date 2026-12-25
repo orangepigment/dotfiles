@@ -86,7 +86,6 @@ function hike() {
 }
 ###
 
-export LEAF_THEME="gruvbox"
 export MDCAT_THEME="gruvbox-dark"
 
 # bat section

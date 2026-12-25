@@ -47,8 +47,6 @@ brew "hyperfine"
 brew "imagemagick"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
-# Terminal Markdown previewer with a GUI-like experience
-brew "leaf-markdown-viewer"
 # System information fetcher, with an emphasis on performance and minimalism
 brew "macchina"
 # Personal Knowledge Management System for the LSP

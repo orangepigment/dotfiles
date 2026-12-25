@@ -11,7 +11,12 @@ readonly DOTFILES=(
   "$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty:ghostty.config"
   "$HOME/Library/Application Support/nushell/config.nu:nushell/config.nu"
   "$HOME/.config/starship.toml:starship.toml"
-  "$HOME/.config/yazi/yazi.toml:yazi.toml"
+  "$HOME/.config/yazi/yazi.toml:yazi/yazi.toml"
+  "$HOME/.config/yazi/theme.toml:yazi/theme.toml"
+  "$HOME/.config/yazi/keymap.toml:yazi/keymap.toml"
+  "$HOME/.config/yazi/package.toml:yazi/package.toml"
+  "$HOME/.config/yazi/init.lua:yazi/init.lua"
+  "$HOME/.config/yazi/plugins/smart-tab.yazi:yazi/plugins/smart-tab.yazi"
   "$HOME/.config/zed/settings.json:zed/settings.json"
   "$HOME/.config/zed/keymap.json:zed/keymap.json"
   "$HOME/.config/macchina/macchina.toml:macchina/macchina.toml"
@@ -114,6 +119,9 @@ install() {
 
   echo "Extra completions setup"
   setup_extra_completions
+
+  echo "Installing yazi packages"
+  ya pkg install
 
   echo "Tools installed"
 }

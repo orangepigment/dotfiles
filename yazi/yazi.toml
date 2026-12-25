@@ -1,0 +1,7 @@
+[mgr]
+ratio = [2, 4, 6]
+show_hidden = true
+
+[[plugin.prepend_previewers]]
+url = "*/"
+run = "eza-preview"

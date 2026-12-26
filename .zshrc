@@ -147,13 +147,17 @@ function() {
     .dart-tool
     .dartServer
     .docker
+    .expert
+    .g8
     .ghcup
     .gradle
+    .hex
     .homebrew
     .ipython
     .ivy2
     .local
     .metals
+    .mix
     .npm
     .pub-cache
     .rustup
@@ -166,21 +170,21 @@ function() {
     .yandex
     .DS_Store
   )
-  local EZA_IGNORE="--ignore-glob ${(j:|:)EZA_IGNORE_GLOBS}" # Join with | separator
+  local EZA_IGNORE="--ignore-glob \"${(j:|:)EZA_IGNORE_GLOBS}\"" # Join with | separator
 
   local FZF_EZA_PREVIEW_COMMAND="eza -Ta ${EZA_IGNORE} --color=always {}"
   local FZF_DIR_PREVIEW_OPTS="--preview '${FZF_EZA_PREVIEW_COMMAND}'"
   local FZF_PATH_PREVIEW_OPTS="--preview 'if [ -d {} ]; then ${FZF_EZA_PREVIEW_COMMAND}; else bat -n --color=always --line-range=:200 {}; fi'"
 
   # Default command to use when input is tty
-  export FZF_DEFAULT_COMMAND="fd -I --hidden --follow --exclude ".git" --color=always"
+  export FZF_DEFAULT_COMMAND="fd --hidden --follow --exclude ".git" --color=always"
 
   # Ctrl-T Paste the selected files and directories onto the command-line
   export FZF_CTRL_T_COMMAND=${FZF_DEFAULT_COMMAND}
   export FZF_CTRL_T_OPTS=${FZF_PATH_PREVIEW_OPTS}
 
   # Alt-C cd into the selected directory
-  export FZF_ALT_C_COMMAND="fd -I --type dir --hidden --follow --exclude '.git'"
+  export FZF_ALT_C_COMMAND="fd --type dir --hidden --follow --exclude '.git'"
   export FZF_ALT_C_OPTS="--preview '${FZF_EZA_PREVIEW_COMMAND}'"
 
   # Ctrl-R Paste the selected command from history onto the command-line

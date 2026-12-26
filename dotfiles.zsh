@@ -26,6 +26,7 @@ readonly DOTFILES=(
   "$HOME/.config/tombi/config.toml:tombi/config.toml"
   "$HOME/.config/dprint/dprint.jsonc:dprint/dprint.jsonc"
   "$HOME/.config/codebook/codebook.toml:codebook/codebook.toml"
+  "$HOME/.config/fd:fd"
   "$HOME/Code/scripts/bat-theme-preview.sh:scripts/bat-theme-preview.sh"
   "$HOME/Code/scripts/delta-custom-theme-preview.zsh:scripts/delta-custom-theme-preview.zsh"
   "$HOME/Code/scripts/delta-theme-preview.zsh:scripts/delta-theme-preview.zsh"

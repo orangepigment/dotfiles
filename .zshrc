@@ -19,6 +19,7 @@ export PATH="$HOME/Library/Application Support/Coursier/bin/metals:$HOME/.local/
 export EDITOR=hx
 
 # Colors are based on https://github.com/eza-community/eza-themes/blob/main/themes/default.yml
+# See https://github.com/eza-community/eza/blob/main/man/eza_colors.5.md for more details
 # LS_COLORS are used by completion, fd and other tools
 export LS_COLORS='di=34:ln=36:so=31:pi=33:ex=32'
 # For ls
@@ -89,7 +90,7 @@ function hike() {
 export MDCAT_THEME="gruvbox-dark"
 
 # bat section
-export BAT_THEME="gruvbox-dark"
+export BAT_THEME=gruvbox-material-dark
 export MANPAGER="col -bx | bat -p -l man"
 alias bathelp='bat --plain --language=help'
 function help() {
@@ -127,12 +128,45 @@ function nucolored() {
 # === FZF SECTION ==
 # Anonymous function to avoid polluting environment with local vars
 function() {
-  # morhetz/gruvbox
-  local FZF_GRUVBOX="--color=bg+:#3c3836,bg:#32302f,spinner:#fb4934,hl:#928374,fg:#ebdbb2,header:#928374,info:#8ec07c,pointer:#fb4934,marker:#fb4934,fg+:#ebdbb2,prompt:#fb4934,hl+:#fb4934"
-  # --ansi is not recommended as default because of performance. Can be extracted to per command opt
-  export FZF_DEFAULT_OPTS="--no-height --no-reverse --highlight-line --ansi ${FZF_GRUVBOX}"
+  # Based on https://github.com/tinted-theming/tinted-fzf
+  # local FZF_GRUVBOX="--color=bg+:#3c3836,bg:#282828,spinner:#689d6a,hl:#458588,fg:#928374,header:#458588,info:#d79921,pointer:#689d6a,marker:#689d6a,fg+:#fbf1c7,prompt:#d79921,hl+:#458588"
+  local FZF_GRUVBOX_MATERIAL="--color=bg+:#2a2827,bg:#202020,spinner:#89b482,hl:#7daea3,fg:#bdae93,header:#7daea3,info:#d8a657,pointer:#89b482,marker:#89b482,fg+:#ebdbb2,prompt:#d8a657,hl+:#7daea3"
 
-  local EZA_IGNORE='--ignore-glob "Applications|Library|.git|.aspnet|.cabal|.cache|.cargo|.cups|.dart|.dart-tool|.dartServer|.docker|.dotnet|.ghcup|.gradle|.homebrew|.ipython|.ivy2|.local|.metals|.mill|.npm|.pub-cache|.rustup|.sbt|.stack|.terminfo|.thumbnails|.Trash|.venv|.wine|.yandex|.DS_Store"'
+  # --ansi is not recommended as default because of performance. Can be extracted to per command opt
+  export FZF_DEFAULT_OPTS="--no-height --no-reverse --highlight-line --ansi ${FZF_GRUVBOX_MATERIAL}"
+
+  local EZA_IGNORE_GLOBS=(
+    Applications
+    Library
+    .git
+    .cabal
+    .cache
+    .cargo
+    .cups
+    .dart
+    .dart-tool
+    .dartServer
+    .docker
+    .ghcup
+    .gradle
+    .homebrew
+    .ipython
+    .ivy2
+    .local
+    .metals
+    .npm
+    .pub-cache
+    .rustup
+    .sbt
+    .stack
+    .terminfo
+    .thumbnails
+    .Trash
+    .venv
+    .yandex
+    .DS_Store
+  )
+  local EZA_IGNORE="--ignore-glob ${(j:|:)EZA_IGNORE_GLOBS}" # Join with | separator
 
   local FZF_EZA_PREVIEW_COMMAND="eza -Ta ${EZA_IGNORE} --color=always {}"
   local FZF_DIR_PREVIEW_OPTS="--preview '${FZF_EZA_PREVIEW_COMMAND}'"

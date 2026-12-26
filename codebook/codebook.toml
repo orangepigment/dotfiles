@@ -1,2 +1,3 @@
 # Dictionaries to use for spell checking.
 dictionaries = ["en_us", "ru"]
+words = ["EZA", "FZF", "fpath"]
